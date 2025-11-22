@@ -1,0 +1,155 @@
+######################### EX * 1 ################################
+import numpy as np
+# Dataset: AND Gate
+X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])
+y = np.array([0, 0, 0, 1])  # Target outputs
+
+# Initialize weights and bias
+weights = np.zeros(X.shape[1])
+bias = 0
+learning_rate = 0.1
+
+epochs = 10  # Number of iterations
+
+# Activation function
+def activation_function(z):
+    return 1 if z >= 0 else 0
+
+# Training the perceptron
+for epoch in range(epochs):
+    for i in range(X.shape[0]):
+        linear_output = np.dot(X[i], weights) + bias
+        prediction = activation_function(linear_output)
+        error = y[i] - prediction
+
+        # Update weights and bias
+        weights += learning_rate * error * X[i]
+        bias += learning_rate * error
+print(f"Final Weights: {weights}, Final Bias: {bias}")
+
+########################## OUTPUT #############################
+
+Final Weights: [0.2 0.1], Final Bias: -0.20000000000000004
+
+###############################TEST * 2#############################################
+
+# Testing the perceptron
+test_data = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])
+for point in test_data:
+    result = activation_function(np.dot(point, weights) + bias)
+    print(f"Input: {point}, Prediction: {result}")
+
+############################### OUTPUT ############################################
+Input: [0 0], Prediction: 0
+Input: [0 1], Prediction: 0
+Input: [1 0], Prediction: 0
+Input: [1 1], Prediction: 1
+
+################################## TEST *3 #####################################
+import matplotlib.pyplot as plt
+
+# Plot data points
+for i, point in enumerate(X):
+    color = 'blue' if y[i] == 1 else 'red'
+    plt.scatter(point[0], point[1], color=color, s=100)
+
+# Decision boundary
+x1 = np.linspace(-0.5, 1.5, 100)
+x2 = -(weights[0] * x1 + bias) / weights[1]
+plt.plot(x1, x2, label="Decision Boundary", color='green')
+
+plt.title("Perceptron Decision Boundary")
+plt.xlabel("Feature 1")
+plt.ylabel("Feature 2")
+plt.legend()
+plt.grid(True)
+plt.show()
+############################### OUTPUT ##############################
+
+OUTPUT IS GRAPH 
+############################## EX * 4 ########################
+
+Feature 1 (x1)  Feature 2 (x2)  Target (y)
+0              0              0
+0              1              1
+1              0              1
+1              1              0
+ 
+CODE:
+
+# Dataset: XOR Gate
+X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])
+y = np.array([0, 1, 1, 0])  # Target outputs
+
+# Initialize weights and bias
+weights = np.zeros(X.shape[1])
+bias = 0
+learning_rate = 0.1
+
+# Activation function
+def activation_function(z):
+    return 1 if z >= 0 else 0
+
+# Training the perceptron
+epochs = 10
+for epoch in range(epochs):
+    for i in range(X.shape[0]):
+        linear_output = np.dot(X[i], weights) + bias
+        prediction = activation_function(linear_output)
+        error = y[i] - prediction
+
+        # Update weights and bias
+        weights += learning_rate * error * X[i]
+        bias += learning_rate * error
+    print(f"Epoch {epoch + 1}: Weights: {weights}, Bias: {bias}")
+
+######################### for visulisation of EXP 4 #######################
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Dataset: XOR Gate
+X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])
+y = np.array([0, 1, 1, 0])  # Target outputs
+
+# Initialize weights and bias
+weights = np.zeros(X.shape[1])
+bias = 0
+learning_rate = 0.1
+
+# Activation function
+def activation_function(z):
+    return 1 if z >= 0 else 0
+
+# Train the perceptron
+epochs = 10
+for epoch in range(epochs):
+    for i in range(X.shape[0]):
+        linear_output = np.dot(X[i], weights) + bias
+        prediction = activation_function(linear_output)
+        error = y[i] - prediction
+
+        # Update weights and bias
+        weights += learning_rate * error * X[i]
+        bias += learning_rate * error
+
+# Visualize XOR dataset and decision boundary
+for i, point in enumerate(X):
+    color = 'blue' if y[i] == 1 else 'red'
+    plt.scatter(point[0], point[1], color=color, s=100)
+
+# Attempt to plot the decision boundary
+# This won't separate the classes correctly, demonstrating failure
+x1 = np.linspace(-0.5, 1.5, 100)
+try:
+    x2 = -(weights[0] * x1 + bias) / weights[1]
+    plt.plot(x1, x2, label="Decision Boundary (Incorrect)", color='green')
+except ZeroDivisionError:
+    print("The perceptron fails to learn a valid decision boundary.")
+
+# Labels and grid
+plt.title("Perceptron Fails on XOR Dataset")
+plt.xlabel("Feature 1")
+plt.ylabel("Feature 2")
+plt.legend(["Decision Boundary (Incorrect)", "Class 1", "Class 0"])
+plt.grid(True)
+plt.show()
